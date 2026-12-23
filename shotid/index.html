@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <title data-lang="zh-Hans">法律信息与支持 — 素拍证件照</title><title data-lang="zh-Hant">法律資訊與支援 — 素拍證件照</title><title data-lang="en">Legal &amp; Support — ShotID</title>
+  <style>
+:root { --accent: #6054E8; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --bg: #f8fafc; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "PingFang TC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.7; color: var(--ink); max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; background: var(--bg); }
+a { color: var(--accent); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.brand { font-weight: 600; color: var(--accent); text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .92rem; }
+.nav a { text-decoration: none; }
+.nav a.current { color: var(--ink); font-weight: 600; }
+.langs { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.langs button { border: 0; background: transparent; padding: 5px 12px; font: inherit; font-size: .85rem; color: var(--muted); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 26px; }
+h1 { color: var(--accent); font-size: 1.6rem; margin: 0 0 6px; line-height: 1.3; }
+h2 { font-size: 1.12rem; margin-top: 1.6em; }
+p { margin: .6em 0; }
+ul { padding-left: 1.3em; margin: .5em 0; }
+.meta { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+.hub { display: grid; gap: 12px; margin-top: 18px; }
+.hub a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; background: #fafaff; }
+.hub a strong { display: block; color: var(--accent); font-size: 1.05rem; }
+.hub a span { color: var(--muted); font-size: .92rem; }
+.mail { display: inline-block; padding: 8px 14px; border-radius: 10px; background: #f1efff; font-weight: 600; text-decoration: none; }
+.footer { margin-top: 22px; color: var(--muted); font-size: .85rem; text-align: center; }
+[data-lang] { display: none; }
+@media (max-width: 480px) { .card { padding: 18px 16px 22px; } h1 { font-size: 1.4rem; } }
+</style>
+  <script>
+(function () {
+  var LANGS = ['zh-Hans', 'zh-Hant', 'en'];
+  function norm(l) {
+    if (!l) return null;
+    l = String(l);
+    if (LANGS.indexOf(l) >= 0) return l;
+    var x = l.toLowerCase();
+    if (/^zh/.test(x)) return (/hant|tw|hk|mo/.test(x)) ? 'zh-Hant' : 'zh-Hans';
+    if (/^en/.test(x)) return 'en';
+    return null;
+  }
+  function detect() {
+    var q = norm(new URLSearchParams(location.search).get('lang'));
+    if (q) return q;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) { var n = norm(list[i]); if (n) return n; }
+    return 'en';
+  }
+  var cur = detect();
+  function apply(lang, push) {
+    cur = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(function (el) { el.style.display = el.getAttribute('data-lang') === lang ? (el.tagName === 'NAV' ? 'flex' : 'block') : 'none'; });
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === lang ? 'true' : 'false'); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('lang', lang);
+      a.setAttribute('href', u.pathname.split('/').pop() || './' ? (a.getAttribute('href').split('?')[0] + '?lang=' + lang) : a.getAttribute('href'));
+    });
+    var t = document.querySelector('title[data-lang="' + lang + '"]');
+    if (t) document.title = t.textContent;
+    if (push && history.replaceState) {
+      var url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url.toString());
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set'), true); });
+    });
+    apply(cur, false);
+  });
+  apply(cur, false);
+})();
+</script>
+  <noscript><style>[data-lang] { display: block; } .langs { display: none; } [data-lang] + [data-lang] { margin-top: 1.5em; }</style></noscript>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="./" data-keep-lang>ShotID</a>
+  <nav class="nav" data-lang="zh-Hans"><a href="./" data-keep-lang class="current">首页</a><a href="privacy-policy.html" data-keep-lang>隐私政策</a><a href="terms.html" data-keep-lang>用户协议</a><a href="support.html" data-keep-lang>技术支持</a></nav><nav class="nav" data-lang="zh-Hant"><a href="./" data-keep-lang class="current">首頁</a><a href="privacy-policy.html" data-keep-lang>隱私權政策</a><a href="terms.html" data-keep-lang>使用者條款</a><a href="support.html" data-keep-lang>技術支援</a></nav><nav class="nav" data-lang="en"><a href="./" data-keep-lang class="current">Home</a><a href="privacy-policy.html" data-keep-lang>Privacy Policy</a><a href="terms.html" data-keep-lang>Terms of Use</a><a href="support.html" data-keep-lang>Support</a></nav>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-set="zh-Hans" aria-pressed="false">简体中文</button><button type="button" data-set="zh-Hant" aria-pressed="false">繁體中文</button><button type="button" data-set="en" aria-pressed="false">English</button></div>
+</div>
+<article class="card" data-lang="zh-Hans"><h1>法律信息与支持</h1><p class="meta">素拍证件照 · ShotID</p><p>「素拍证件照」（ShotID）的隐私政策、用户协议与技术支持。照片在本机处理，应用不会自动上传照片。</p><div class="hub"><a href="privacy-policy.html" data-keep-lang><strong>隐私政策</strong><span>了解照片与面部信息、权限、本机记录、购买和你的权利。</span></a><a href="terms.html" data-keep-lang><strong>用户协议</strong><span>了解服务内容、单张解锁与永久解锁、恢复购买和退款规则。</span></a><a href="support.html" data-keep-lang><strong>技术支持</strong><span>常见问题、恢复购买说明与联系邮箱。</span></a></div><h2>联系我们</h2><p><a class="mail" href="mailto:1627724522@qq.com">1627724522@qq.com</a></p></article>
+<article class="card" data-lang="zh-Hant"><h1>法律資訊與支援</h1><p class="meta">素拍證件照 · ShotID</p><p>「素拍證件照」（ShotID）的隱私權政策、使用者條款與技術支援。照片在本機處理，應用不會自動上傳照片。</p><div class="hub"><a href="privacy-policy.html" data-keep-lang><strong>隱私權政策</strong><span>瞭解照片與面部資訊、權限、本機記錄、購買和你的權利。</span></a><a href="terms.html" data-keep-lang><strong>使用者條款</strong><span>瞭解服務內容、單張解鎖與永久解鎖、恢復購買和退款規則。</span></a><a href="support.html" data-keep-lang><strong>技術支援</strong><span>常見問題、恢復購買說明與聯絡郵箱。</span></a></div><h2>聯絡我們</h2><p><a class="mail" href="mailto:1627724522@qq.com">1627724522@qq.com</a></p></article>
+<article class="card" data-lang="en"><h1>Legal &amp; Support</h1><p class="meta">ShotID</p><p>Privacy Policy, Terms of Use, and technical support for ShotID. Photos are processed on your device and are not uploaded automatically.</p><div class="hub"><a href="privacy-policy.html" data-keep-lang><strong>Privacy Policy</strong><span>How photos and facial information, permissions, local records, and purchases are handled, and your rights.</span></a><a href="terms.html" data-keep-lang><strong>Terms of Use</strong><span>Service scope, single-photo and lifetime unlocks, restoring purchases, and refunds.</span></a><a href="support.html" data-keep-lang><strong>Support</strong><span>FAQ, how to restore purchases, and contact email.</span></a></div><h2>Contact us</h2><p><a class="mail" href="mailto:1627724522@qq.com">1627724522@qq.com</a></p></article>
+<p class="footer" data-lang="zh-Hans">素拍证件照 · ShotID</p><p class="footer" data-lang="zh-Hant">素拍證件照 · ShotID</p><p class="footer" data-lang="en">ShotID</p>
+</body>
+</html>
